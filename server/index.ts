@@ -12,7 +12,7 @@ app.use(express.json());
     app.use(express.static(dist));
     app.use("*", (_req, res) => res.sendFile(path.resolve(dist, "index.html")));
   }
-  // ALWAYS serve the app on port 5000; this serves both the API and the client.
-  const port = 5000;
+  // The port xCloud (or Replit) sets; this serves both the API and the client.
+  const port = parseInt(process.env.PORT || "5000", 10);
   server.listen({ port, host: "0.0.0.0", reusePort: true }, () => console.log(`serving on port ${port}`));
 })();
